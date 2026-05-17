@@ -86,7 +86,7 @@ void JatekMester::run() {
 
         if (!logika.jatek_vege) {
             std::string szoveg = (logika.get_jelenlegi_jatekos() == 1) ? "Soron levo jatekos: FEKETE" : "Soron levo jatekos: FEHER";
-            
+
             int szoveg_x = (XX - gout.twidth(szoveg)) / 2;
 
             if (logika.get_jelenlegi_jatekos() == 1) {
