@@ -20,18 +20,53 @@ JatekMester::JatekMester() : XX(800), YY(800) {
             widgets.push_back(uj_mezo);
         }
     }
+    ref_grafika();
+    logika.console_draw();
 }
+
+JatekMester::~JatekMester() {
+    for (Widget * w : widgets) {
+        delete w;
+    }
+}
+
+void JatekMester::ref_grafika() {
+    for (Widget * w : widgets) {
+        MezoWidget * mw = dynamic_cast<MezoWidget *>(w);
+        if (mw) {
+            mw->set_allapot(logika.get_mezo(mw->get_sor(), mw->get_oszlop()));
+        }
+    }
+}
+
 
 void JatekMester::run() {
     event ev;
     while (gin >> ev && ev.keycode != key_escape) {
+
+        if (ev.type == ev_mouse && ev.button == btn_left) {
+            for (Widget * w : widgets) {
+                if (w->is_selected(ev.pos_x, ev.pos_y)) {
+                    MezoWidget * mw = dynamic_cast<MezoWidget *>(w);
+                    if (mw) {
+                        bool sikeres = logika.lepes(mw->get_sor(), mw->get_oszlop());
+
+                        if (sikeres) {
+                            ref_grafika();
+                            logika.console_draw();
+                        }
+                    }
+                }
+            }
+        }
+
         if (ev.type == ev_mouse || ev.type == ev_key) {
             for (Widget * w : widgets) {
                 w->handle(ev);
             }
         }
-        gout << move_to(0, 0) << color(50, 50, 50) << box(XX, YY);
 
+        gout << move_to(0, 0) << color(50, 50, 50) << box(XX, YY);
         for (Widget * w : widgets) {
             w->draw();
         }

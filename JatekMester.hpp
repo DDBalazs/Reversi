@@ -14,9 +14,11 @@ class JatekMester {
     vector<Widget*> widgets;
     ReversiLogika logika;
     int XX, YY;
+    void ref_grafika();
 
     public:
     JatekMester();
+    ~JatekMester();
     void run();
 };
 
