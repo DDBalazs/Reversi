@@ -31,10 +31,21 @@ JatekMester::~JatekMester() {
 }
 
 void JatekMester::ref_grafika() {
-    for (Widget * w : widgets) {
-        MezoWidget * mw = dynamic_cast<MezoWidget *>(w);
+    int akt_jatekos = logika.get_jelenlegi_jatekos();
+
+    for (Widget* w : widgets) {
+        MezoWidget* mw = dynamic_cast<MezoWidget*>(w);
         if (mw) {
-            mw->set_allapot(logika.get_mezo(mw->get_sor(), mw->get_oszlop()));
+            int s = mw->get_sor();
+            int o = mw->get_oszlop();
+
+            mw->set_allapot(logika.get_mezo(s, o));
+
+            if (!logika.jatek_vege && logika.szabalyos_lepes_e(s, o, akt_jatekos)) {
+                mw->set_szabalyos_lepes(true);
+            } else {
+                mw->set_szabalyos_lepes(false);
+            }
         }
     }
 }

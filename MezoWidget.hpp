@@ -9,6 +9,7 @@ protected:
     int _sor;
     int _oszlop;
     int _allapot;
+    bool _szabalyos_lepes;
 
 public:
     MezoWidget(int x, int y, int sx, int sy, int sor, int oszlop);
@@ -25,6 +26,7 @@ public:
     int get_oszlop() const {
         return _oszlop;
     }
+    void set_szabalyos_lepes(bool sz);
 };
 
 #endif

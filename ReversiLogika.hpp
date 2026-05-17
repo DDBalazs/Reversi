@@ -20,6 +20,9 @@ public:
     bool tud_e_lepni(int p_player) const;
     int get_fekete_pont() const;
     int get_feher_pont() const;
+
+    int get_jelenlegi_jatekos() const {return jakos;};
+    bool szabalyos_lepes_e(int sor, int oszlop, int p_player) const;
 };
 
 #endif

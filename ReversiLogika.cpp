@@ -150,3 +150,30 @@ int ReversiLogika::get_feher_pont() const {
     }
     return pont;
 }
+
+bool ReversiLogika::szabalyos_lepes_e(int sor, int oszlop, int p_jatekos) const {
+    if (sor < 0 || sor >= 8 || oszlop < 0 || oszlop >= 8 || palya[sor][oszlop] != 0) {
+        return false;
+    }
+    int ellenfel = (p_jatekos == 1) ? 2 : 1;
+
+    for (int dr = -1; dr <= 1; ++dr) {
+        for (int dc = -1; dc <= 1; ++dc) {
+            if (dr == 0 && dc == 0) continue;
+
+            int r = sor + dr;
+            int c = oszlop + dc;
+            bool talalt_ellenfel = false;
+
+            while (r >= 0 && r < 8 && c >= 0 && c < 8 && palya[r][c] == ellenfel) {
+                talalt_ellenfel = true;
+                r += dr;
+                c += dc;
+            }
+            if (talalt_ellenfel && r >= 0 && r < 8 && c >= 0 && c < 8 && palya[r][c] == p_jatekos) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
