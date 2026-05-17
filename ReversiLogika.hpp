@@ -1,8 +1,16 @@
-//
-// Created by Balázs on 2026. 05. 16..
-//
+#ifndef REVERSILOGIKA_HPP
+#define REVERSILOGIKA_HPP
 
-#ifndef CLIONGRAPHICSKIT_REVERSILOGIKA_HPP
-#define CLIONGRAPHICSKIT_REVERSILOGIKA_HPP
+#include <vector>
+using namespace std;
 
-#endif //CLIONGRAPHICSKIT_REVERSILOGIKA_HPP
+class ReversiLogika {
+protected:
+    vector<vector<int>> palya;
+
+public:
+    ReversiLogika();
+    int get_mezo(int sor, int oszlop) const;
+};
+
+#endif

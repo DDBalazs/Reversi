@@ -1,8 +1,30 @@
-//
-// Created by Balázs on 2026. 05. 16..
-//
+#ifndef MEZOWIGET_HPP
+#define MEZOWIGET_HPP
 
-#ifndef CLIONGRAPHICSKIT_MEZOWIDGET_HPP
-#define CLIONGRAPHICSKIT_MEZOWIDGET_HPP
+#include "Widget.hpp"
+using namespace genv;
 
-#endif //CLIONGRAPHICSKIT_MEZOWIDGET_HPP
+class MezoWidget : public Widget {
+protected:
+    int _sor;
+    int _oszlop;
+    int _allapot;
+
+public:
+    MezoWidget(int x, int y, int sx, int sy, int sor, int oszlop);
+
+    virtual void draw() const override;
+    virtual void handle(event ev) override;
+
+    void set_allapot(int a);
+    int get_allapot() const;
+
+    int get_sor() const {
+        return _sor;
+    }
+    int get_oszlop() const {
+        return _oszlop;
+    }
+};
+
+#endif
