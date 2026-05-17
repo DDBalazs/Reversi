@@ -11,6 +11,7 @@ ReversiLogika::ReversiLogika() {
     palya[3][4] = 1;
     palya[4][3] = 1;
     jakos = 1;
+    jatek_vege = false;
 }
 
 int ReversiLogika::get_mezo(int sor, int oszlop) const {
@@ -39,6 +40,12 @@ void ReversiLogika::console_draw() const {
         cout << "\n";
     }
     cout << "Jelenleg a(z) " << jakos << ". jatekos lep.\n";
+
+    if (jatek_vege) {
+        cout << "\n*** JATEK VEGE ***\n";
+        cout << "Fekete (1): " << get_fekete_pont() << " pont\n";
+        cout << "Feher (2): " << get_feher_pont() << " pont\n";
+    }
 }
 
 bool ReversiLogika::lepes(int sor, int oszlop) {
@@ -81,8 +88,65 @@ bool ReversiLogika::lepes(int sor, int oszlop) {
     if (szabaly_step) {
         palya[sor][oszlop] = jakos;
         jakos = ellenfel;
+
+        if (!tud_e_lepni(jakos)) {
+            jakos = (jakos == 1) ? 2 : 1;
+            if (!tud_e_lepni((jakos))) {
+                jatek_vege = true;
+            }
+        }
         return true;
     }
-
     return false;
+}
+
+bool ReversiLogika::tud_e_lepni(int p_player) const {
+    int ellenfel = (p_player == 1) ? 2 : 1;
+
+    for (int sor = 0; sor < 8; ++sor) {
+        for (int oszlop = 0; oszlop < 8; ++oszlop) {
+
+            if (palya[sor][oszlop] != 0) continue;
+
+            for (int dr = -1; dr <= 1; ++dr) {
+                for (int dc = -1; dc <= 1; ++dc) {
+                    if (dr == 0 && dc == 0) continue;
+
+                    int r = sor + dr;
+                    int c = oszlop + dc;
+                    bool talalt_ellenfel = false;
+
+                    while (r >= 0 && r<8 && c>=0 && c<8 && palya[r][c] == ellenfel) {
+                        talalt_ellenfel = true;
+                        r += dr;
+                        c += dc;
+                    }
+
+                    if (talalt_ellenfel && r>=0 && r<8 && c>=0 && c<8 && palya[r][c] == p_player) {
+                        return true;
+                    }
+                }
+            }
+        }
+    }
+    return false;
+}
+
+int ReversiLogika::get_fekete_pont() const {
+    int pont = 0;
+    for (int s = 0; s < 8; ++s) {
+        for (int o = 0; o < 8; ++o) {
+            if (palya[s][o] == 1) pont++;
+        }
+    }
+    return pont;
+}
+int ReversiLogika::get_feher_pont() const {
+    int pont = 0;
+    for (int s = 0; s < 8; ++s) {
+        for (int o = 0; o < 8; ++o) {
+            if (palya[s][o] == 2) pont++;
+        }
+    }
+    return pont;
 }
