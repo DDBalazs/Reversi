@@ -42,11 +42,47 @@ void ReversiLogika::console_draw() const {
 }
 
 bool ReversiLogika::lepes(int sor, int oszlop) {
-    if (sor >=0 && sor < 8 && oszlop >= 0 && oszlop <8 && palya[sor][oszlop] == 0) {
-        palya[sor][oszlop] = jakos;
+    if (sor < 0 || sor >= 8 || oszlop < 0 || oszlop >= 8 || palya[sor][oszlop] != 0) {
+        return false;
+    }
+    bool szabaly_step = false;
+    int ellenfel = (jakos == 1) ? 2 : 1;
 
-        jakos = (jakos == 1) ? 2 : 1;
+    for (int dr = -1; dr <= 1; ++dr) {
+        for (int dc = -1; dc <= 1; ++dc) {
+            if (dr == 0 && dc == 0) {
+                continue;
+            }
+            int r = sor + dr;
+            int c = oszlop + dc;
+            bool talalt_ellenfel = false;
+
+            while (r >= 0 && r < 8 && c >= 0 && c < 8 && palya[r][c] == ellenfel) {
+                talalt_ellenfel = true;
+                r += dr;
+                c += dc;
+            }
+
+            if (talalt_ellenfel && r >= 0 && r < 8 && c >= 0 && c < 8 && palya[r][c] == jakos) {
+                szabaly_step = true;
+
+                int forgat_r = sor + dr;
+                int forgat_c = oszlop + dc;
+
+                while (forgat_r != r || forgat_c != c) {
+                    palya[forgat_r][forgat_c] = jakos;
+                    forgat_r += dr;
+                    forgat_c += dc;
+                }
+            }
+        }
+    }
+
+    if (szabaly_step) {
+        palya[sor][oszlop] = jakos;
+        jakos = ellenfel;
         return true;
     }
+
     return false;
 }
